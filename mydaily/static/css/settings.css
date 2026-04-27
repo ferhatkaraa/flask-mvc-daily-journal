@@ -1,0 +1,112 @@
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+    }
+
+    .header {
+      height: 60px;
+      background: #99ccff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .settings-container {
+      width: 60%;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .settings-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #333;
+    }
+.back-btn {
+        padding: 8px 16px;
+        background-color: #33ff66;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+.logout-btn {
+        padding: 8px 16px;
+        background-color: #e02466;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+
+
+    .back-btn:hover {
+        background-color: #66b3ff;
+    }
+
+    .logout-btn:hover {
+        background-color: #66b3ff;
+    }
+    .settings-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 15px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .settings-row label {
+      font-size: 18px;
+      color: #333;
+      flex: 1;
+    }
+
+    .settings-row input {
+      flex: 2;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    .settings-row button {
+      background: #3399ff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .settings-row button:hover {
+      background: #267acc;
+    }
+
+    /* Password özel alan */
+    .password-group {
+      display: flex;
+      flex-direction: column;
+      flex: 3;
+      gap: 10px;
+    }
+
+    .password-group input {
+      width: 100%;
+      margin-right: 0;
+    }

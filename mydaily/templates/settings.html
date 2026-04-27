@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyDaily - Settings</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/content.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/settings.css') }}">
+  </head>
+  <body>
+    <!-- Üst kısım -->
+    <div class="header">
+      <span>MyDaily</span>
+      <span>⚙️ Settings</span>
+      <form method="POST" action="{{ url_for("content._view_content") }}">
+        <button name="btn" value="logout" class="logout-btn">Logout</button>
+        <button name="btn" value="back" class="back-btn">🔙Geri Dön</button>
+    </form>
+    </div>
+
+    <!-- Settings alanı -->
+    <form method="post" actions="{{url_for("content.view_settings")}}">
+      <div class="settings-container">
+        <div class="settings-title">Kullanıcı Ayarları</div>
+
+        <div class="settings-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Adınızı girin">
+          <button name="degistir" value="name">Değiştir</button>
+        </div>
+
+        <div class="settings-row">
+          <label for="surname">Surname</label>
+          <input type="text" id="surname" name="surname" placeholder="Soyadınızı girin">
+          <button name="degistir" value="surname">Değiştir</button>
+        </div>
+
+        <div class="settings-row">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username"
+            placeholder="Kullanıcı adınızı girin">
+          <button name="degistir" value="username">Değiştir</button>
+        </div>
+
+        <div class="settings-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="E-posta adresinizi girin">
+          <button name="degistir" value="email">Değiştir</button>
+        </div>
+
+        <!-- Password alanı -->
+        <div class="settings-row">
+          <label>Password</label>
+          <div class="password-group">
+            <input name="oldpassword" type="password" placeholder="Old Password">
+            <input name="newpassword" type="password" placeholder="New Password">
+            <input name="againpassword" type="password" placeholder="Again Password">
+          </div>
+          <button name="degistir" value="password">Değiştir</button>
+        </div>
+      </div>
+
+    </form>
+  </body>
+</html>

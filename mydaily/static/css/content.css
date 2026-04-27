@@ -1,0 +1,238 @@
+/* Genel gövde */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Üst alan */
+.top-bar {
+    height: 15%;
+    background-color: #e6f2ff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 2;
+}
+
+.top-bar h1 {
+    margin: 0;
+    color: #3399ff;
+}
+
+.settings-btn {
+    padding: 8px 16px;
+    background-color: #3399ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background-color: #e02466;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.settings-btn:hover,
+.logout-btn:hover {
+    background-color: #66b3ff;
+}
+
+/* Hamburger */
+.hamburger {
+    width: 30px;
+    height: 3px;
+    background-color: black;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 3px;
+    background-color: black;
+    transition: all 0.3s;
+}
+
+.hamburger::before { top: -10px; }
+.hamburger::after { top: 10px; }
+
+/* Ana içerik */
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Sol panel */
+.left-panel {
+    width: 25%;
+    background-color: #3399ff;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    transition: width 0.3s ease;
+
+    overflow-y: auto;   /* dikey scroll */
+    max-height: 100vh;  /* ekran yüksekliği ile sınırlı */
+}
+
+.left-panel.collapsed { width: 10%; }
+
+/* Scroll bar görünümü */
+.left-panel::-webkit-scrollbar { width: 8px; }
+.left-panel::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 4px;
+}
+.left-panel::-webkit-scrollbar-track {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+/* Ekle / Sil / Aç butonları */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.action-buttons button {
+    padding: 10px 0;
+    width: 100%;
+    background-color: #66b3ff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-buttons button:hover { background-color: #3399ff; }
+
+/* Ayırıcı çizgi */
+.divider {
+    width: 90%;
+    height: 1px;
+    background-color: #cccccc;
+    margin-bottom: 20px;
+}
+
+/* Günler paneli */
+.days-panel {
+    flex: 1;               /* panelin kalanını doldur */
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    overflow-y: auto;      /* scroll */
+}
+
+/* Radio buton kartları */
+input[type="radio"].visually-hidden {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+label.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    margin: 5px 0;
+    background-color: #66b3ff;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+label.card:hover { background-color: #3399ff; }
+
+input[type="radio"]:checked + label.card {
+    border: 2px solid #ffdd57;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    background-color: #3399ff;
+}
+
+label.card strong {
+    font-size: 16px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Orta panel */
+.center-panel {
+    width: 65%;
+    background-color: #ffffff;
+    padding: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: width 0.3s ease;
+}
+
+textarea {
+    width: 80%;
+    height: 80%;
+    font-size: 24px;
+    padding: 20px;
+    border: 2px solid #b3d1ff;
+    border-radius: 12px;
+    resize: none;
+}
+
+/* Sağ panel */
+.right-panel {
+    width: 10%;
+    background-color: #f0f8ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.right-panel button {
+    width: 80%;
+    padding: 10px 0;
+    background-color: #3399ff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.right-panel button:hover { background-color: #66b3ff; }

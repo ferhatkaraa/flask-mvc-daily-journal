@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyDaily</title>
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/content.css') }}">
+</head>
+<body>
+<div class="top-bar">
+    <div class="hamburger" id="hamburger"></div>
+    <h1>MyDaily {{ _user }}</h1>
+    <form action="{{ url_for("content._view_content") }}" method="post">
+        <button name="btn" value="logout" class="logout-btn">Logout</button>
+    <button name="btn" value="settings" class="settings-btn">⚙️ Ayarlar</button>
+    </form>
+</div>
+<form action="{{ url_for("content._view_content") }}" method="POST">
+<div class="main-content">
+    <div class="left-panel" id="left-panel">
+        <div class="action-buttons">
+            <input type="date" name="tarih">
+            <button id="add-days" name="btn" value="ekle">Ekle</button>
+            <button id="remove-days" name="btn" value="sil">Sil</button>
+            <button id="open-days" name="btn" value="open">Aç</button>
+
+        </div>
+        <div class="divider"></div>
+        <div class="days-panel" id="days-panel">
+            {% for i in datelist %}
+            <input type="radio" id="opt:{{ i }}" name="choice" value="{{ i }}" class="visually-hidden" {% if choice == i %}checked{% endif %}>
+        
+            <label for="opt:{{ i }}" class="card">
+      <strong>{{ i[:-4] }}</strong>
+      
+    </label>
+            
+            {% endfor %}
+         
+        </div>
+    </div>
+
+    <div class="center-panel" id="center-panel">
+        <textarea placeholder="Buraya yazınızı yazın..." name="contentday">{{ contenttext }}</textarea>
+    </div>
+
+    <div class="right-panel">
+        <button name="btn" value="kaydet">Kaydet</button>
+        <button name="btn" value="temizle">Temizle</button>
+    </div>
+    </form>
+</div>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const leftPanel = document.getElementById('left-panel');
+    const centerPanel = document.getElementById('center-panel');
+    const addBtn = document.getElementById('add-days');
+    const removeBtn = document.getElementById('remove-days');
+    const daysPanel = document.getElementById('days-panel');
+
+    // Hamburger tıklandığında panel küçültme
+    hamburger.addEventListener('click', () => {
+        leftPanel.classList.toggle('collapsed');
+        if(leftPanel.classList.contains('collapsed')) {
+            centerPanel.style.width = '80%';
+        } else {
+            centerPanel.style.width = '65%';
+        }
+    });
+
+    // Günleri ekle
+    addBtn.addEventListener('click', () => {
+        daysPanel.classList.remove('hidden');
+    });
+
+    // Günleri sil
+    removeBtn.addEventListener('click', () => {
+        daysPanel.classList.add('hidden');
+    });
+</script>
+
+</body>
+</html>
